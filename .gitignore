@@ -1,1 +1,50 @@
-pfa-tracker-electron.zip
+# Dependencies
+node_modules/
+
+# Build / compiled files
+dist/
+build/
+out/
+release/
+
+# Electron generated files
+*.exe
+*.msi
+*.dmg
+*.AppImage
+*.deb
+*.zip
+
+# Environment / secrets
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+logs/
+
+# Cache
+.cache/
+.npm/
+.eslintcache
+
+# IDE / Editor
+.vscode/
+.idea/
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+
+# Test coverage
+coverage/
+
+# Misc
+*.swp
