@@ -1,0 +1,54 @@
+{
+  "name": "pfa-vehicle-tracker",
+  "version": "1.0.0",
+  "description": "PFA Vehicle Maintenance Tracker Desktop Standalone Application",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "pack": "electron-builder --dir",
+    "dist": "electron-builder --win"
+  },
+  "keywords": [
+    "pfa",
+    "vehicle",
+    "maintenance",
+    "tracker"
+  ],
+  "author": "Punjab Food Authority",
+  "license": "ISC",
+  "devDependencies": {
+    "electron": "^28.2.0",
+    "electron-builder": "^24.9.0"
+  },
+  "build": {
+    "appId": "com.pfa.vehiclemaintenance",
+    "productName": "PFA Vehicle Maintenance Tracker",
+    "win": {
+      "verifyUpdateCodeSignature": false,
+      "forceCodeSigning": false,
+      "target": [
+        {
+          "target": "portable",
+          "arch": ["x64"]
+        },
+        {
+          "target": "nsis",
+          "arch": ["x64"]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "PFA Vehicle Maintenance Tracker"
+    },
+    "files": [
+      "**/*",
+      "!dist/*",
+      "!.git/*"
+    ],
+    "asar": false
+  }
+}

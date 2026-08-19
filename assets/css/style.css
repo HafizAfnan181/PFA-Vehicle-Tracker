@@ -1,0 +1,380 @@
+:root {
+  --pfa-green: #16803c;
+  --pfa-green-dark: #0f5c2b;
+  --pfa-green-light: #e8f6ec;
+  --pfa-white: #ffffff;
+  --pfa-gold: #c9a227;
+}
+
+body {
+  background-color: #f4f9f5;
+  font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+  color: #1e2b23;
+}
+
+/* ---------- Navbar ---------- */
+.app-navbar {
+  background: linear-gradient(90deg, var(--pfa-green-dark), var(--pfa-green));
+}
+.navbar-logo {
+  width: 34px;
+  height: 34px;
+  background: #fff;
+  border-radius: 50%;
+  padding: 2px;
+}
+.app-navbar .nav-link {
+  color: rgba(255,255,255,0.9);
+  font-weight: 500;
+}
+.app-navbar .nav-link.active {
+  color: #fff;
+  border-bottom: 2px solid #fff;
+}
+.app-navbar .nav-link:hover {
+  color: #fff;
+}
+.logout-link {
+  background-color: rgba(255,255,255,0.15);
+  border-radius: 6px;
+  padding: 6px 14px !important;
+  margin-left: 4px;
+}
+.logout-link:hover {
+  background-color: rgba(255,255,255,0.3);
+}
+
+.app-main {
+  min-height: calc(100vh - 130px);
+  padding: 24px 0 40px;
+}
+
+.app-footer {
+  background-color: var(--pfa-green-dark);
+  color: #e8f6ec;
+}
+
+/* ---------- Auth pages ---------- */
+.auth-body {
+  background:
+    radial-gradient(circle at 15% 10%, rgba(22,128,60,0.06), transparent 40%),
+    radial-gradient(circle at 85% 90%, rgba(201,162,39,0.07), transparent 40%),
+    #ffffff;
+  min-height: 100vh;
+}
+.auth-card {
+  border: 1px solid #eef2ee;
+  border-radius: 16px;
+  box-shadow: 0 15px 40px rgba(15,92,43,0.12);
+  overflow: hidden;
+}
+.auth-card-top {
+  height: 6px;
+  background: linear-gradient(90deg, var(--pfa-green-dark), var(--pfa-green), var(--pfa-gold));
+}
+.auth-logo {
+  width: 96px;
+  height: 96px;
+}
+.brand-title {
+  font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  color: var(--pfa-green-dark);
+  font-weight: 700;
+  letter-spacing: 0.3px;
+}
+.brand-subtitle {
+  color: var(--pfa-gold);
+  font-weight: 600;
+  font-size: 0.92rem;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+.auth-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: var(--pfa-gold);
+}
+.auth-divider span {
+  height: 1px;
+  width: 60px;
+  background: linear-gradient(90deg, transparent, var(--pfa-gold));
+}
+.auth-divider span:last-child {
+  background: linear-gradient(90deg, var(--pfa-gold), transparent);
+}
+.auth-divider i { font-size: 0.7rem; }
+
+.vehicle-badges {
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+}
+.vehicle-badge {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: var(--pfa-green-light);
+  border: 1px solid #d9efe0;
+  color: var(--pfa-green-dark);
+}
+.vehicle-badge i { font-size: 1.2rem; margin-bottom: 2px; }
+.vehicle-badge small { font-size: 0.62rem; color: #5a7566; }
+
+.auth-footnote { color: #8a9a90; }
+
+.auth-body .input-group-text {
+  background: var(--pfa-green-light);
+  color: var(--pfa-green-dark);
+  border-color: #ced4da;
+}
+
+/* ---------- Buttons ---------- */
+.btn-success, .btn-pfa {
+  background-color: var(--pfa-green);
+  border-color: var(--pfa-green);
+}
+.btn-success:hover, .btn-pfa:hover {
+  background-color: var(--pfa-green-dark);
+  border-color: var(--pfa-green-dark);
+}
+.btn-outline-success {
+  color: var(--pfa-green);
+  border-color: var(--pfa-green);
+}
+.btn-outline-success:hover {
+  background-color: var(--pfa-green);
+  border-color: var(--pfa-green);
+}
+
+/* ---------- Page header ---------- */
+.page-title {
+  color: var(--pfa-green-dark);
+  font-weight: 700;
+}
+.page-header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+/* ---------- Stat cards (dashboard) ---------- */
+.stat-card {
+  background: var(--pfa-white);
+  border-radius: 12px;
+  border: 1px solid #e1efe4;
+  padding: 20px;
+  height: 100%;
+  box-shadow: 0 2px 10px rgba(22,128,60,0.06);
+  transition: transform .15s ease;
+}
+.stat-card:hover { transform: translateY(-3px); }
+.stat-card .stat-icon {
+  width: 46px; height: 46px;
+  border-radius: 10px;
+  background: var(--pfa-green-light);
+  color: var(--pfa-green);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.2rem;
+  margin-bottom: 10px;
+}
+.stat-card .stat-value {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--pfa-green-dark);
+}
+.stat-card .stat-label {
+  color: #667;
+  font-size: 0.85rem;
+}
+
+/* ---------- Vehicle cards ---------- */
+.vehicle-card {
+  background: var(--pfa-white);
+  border-radius: 12px;
+  border: 1px solid #e1efe4;
+  box-shadow: 0 2px 10px rgba(22,128,60,0.06);
+  overflow: hidden;
+  height: 100%;
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+.vehicle-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(22,128,60,0.15);
+}
+.vehicle-card .vehicle-card-top {
+  background: var(--pfa-green-light);
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.vehicle-card .vehicle-icon {
+  width: 48px; height: 48px;
+  border-radius: 50%;
+  background: var(--pfa-green);
+  color: #fff;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.3rem;
+  flex-shrink: 0;
+}
+.vehicle-card .vehicle-number {
+  font-weight: 700;
+  color: var(--pfa-green-dark);
+  font-size: 1.05rem;
+}
+.vehicle-card .vehicle-body {
+  padding: 14px 16px;
+}
+.vehicle-card .vehicle-body div {
+  font-size: 0.88rem;
+  margin-bottom: 4px;
+  color: #445;
+}
+.vehicle-card .badge-transmission {
+  font-size: 0.72rem;
+}
+
+/* ---------- Maintenance type cards ---------- */
+.type-card {
+  background: var(--pfa-white);
+  border: 1px solid #e1efe4;
+  border-radius: 12px;
+  padding: 16px;
+  cursor: pointer;
+  height: 100%;
+  transition: all .15s ease;
+  text-align: center;
+}
+.type-card:hover {
+  border-color: var(--pfa-green);
+  box-shadow: 0 6px 16px rgba(22,128,60,0.15);
+  transform: translateY(-2px);
+}
+.type-card .type-icon {
+  font-size: 1.5rem;
+  color: var(--pfa-green);
+  margin-bottom: 8px;
+}
+.type-card .type-name {
+  font-weight: 600;
+  color: #223;
+}
+.type-card .type-count {
+  font-size: 0.78rem;
+  color: #789;
+}
+.add-type-card {
+  border: 2px dashed #b7ddc4;
+  background: transparent;
+  color: var(--pfa-green);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  min-height: 100%;
+}
+.add-type-card:hover {
+  background: var(--pfa-green-light);
+}
+
+/* ---------- Detail info list ---------- */
+.detail-info dt {
+  color: #789;
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+.detail-info dd {
+  font-weight: 600;
+  color: #223;
+  margin-bottom: 10px;
+}
+
+/* ---------- Reports ---------- */
+.report-banner {
+  transition: transform .15s ease, box-shadow .15s ease;
+  cursor: pointer;
+}
+.report-banner:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(22,128,60,0.15);
+}
+.report-banner-icon {
+  width: 56px; height: 56px;
+  border-radius: 12px;
+  background: var(--pfa-green-light);
+  color: var(--pfa-green);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.5rem;
+  flex-shrink: 0;
+}
+.report-banner-title {
+  font-weight: 700;
+  color: var(--pfa-green-dark);
+  font-size: 1.05rem;
+}
+.report-banner-sub {
+  color: #667;
+  font-size: 0.85rem;
+  max-width: 520px;
+}
+.report-summary-box {
+  background: var(--pfa-green-light);
+  border-radius: 10px;
+  padding: 14px 18px;
+}
+.report-print-title {
+  display: none;
+}
+
+@media print {
+  .no-print, .app-navbar, .app-footer { display: none !important; }
+  body { background: #fff !important; }
+  .app-main { padding: 0 !important; }
+  .print-area { box-shadow: none !important; border: none !important; }
+  .report-print-title { display: block !important; margin-bottom: 12px; }
+  .table-pfa thead th { background-color: #eee !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+
+/* ---------- Tables ---------- */
+.table-pfa thead th {
+  background-color: var(--pfa-green-light);
+  color: var(--pfa-green-dark);
+  border-bottom: none;
+  font-size: 0.85rem;
+  white-space: nowrap;
+}
+.table-pfa td {
+  vertical-align: middle;
+  font-size: 0.9rem;
+}
+
+/* ---------- Section card ---------- */
+.section-card {
+  background: var(--pfa-white);
+  border-radius: 12px;
+  border: 1px solid #e1efe4;
+  padding: 20px;
+  box-shadow: 0 2px 10px rgba(22,128,60,0.06);
+}
+
+/* Responsive tweaks */
+@media (max-width: 576px) {
+  .stat-card .stat-value { font-size: 1.4rem; }
+  .page-header { flex-direction: column; align-items: stretch; }
+  .vehicle-card .vehicle-number { font-size: 0.95rem; }
+}
+
+.modal-header {
+  background: var(--pfa-green-light);
+}
+.form-label { font-weight: 500; color: #334; }
+.required-star { color: #d33; }
