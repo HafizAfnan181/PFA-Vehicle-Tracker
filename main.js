@@ -34,6 +34,25 @@ function findFreePort() {
   });
 }
 
+function isPortAvailable(port) {
+  return new Promise((resolve) => {
+    const server = net.createServer();
+    server.once('error', () => resolve(false));
+    server.once('listening', () => {
+      server.close(() => resolve(true));
+    });
+    server.listen(port, '127.0.0.1');
+  });
+}
+
+async function getPreferredPort(defaultPort = 8991) {
+  const available = await isPortAvailable(defaultPort);
+  if (available) {
+    return defaultPort;
+  }
+  return findFreePort();
+}
+
 // Poll HTTP server until it responds with HTTP 200/302/404 or until timeout
 function waitForServer(port, maxRetries = 40, interval = 150) {
   return new Promise((resolve, reject) => {
@@ -145,7 +164,7 @@ function createWindow(port) {
 
 app.whenReady().then(async () => {
   try {
-    const port = await findFreePort();
+    const port = await getPreferredPort(8991);
     await startPhpServer(port);
     createWindow(port);
   } catch (err) {

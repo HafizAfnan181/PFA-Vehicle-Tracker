@@ -105,13 +105,23 @@ namespace PfaTrackerLauncher
             Application.Run();
         }
 
-        private static int GetFreeTcpPort()
+        private static int GetFreeTcpPort(int preferredPort = 8991)
         {
-            TcpListener l = new TcpListener(IPAddress.Loopback, 0);
-            l.Start();
-            int p = ((IPEndPoint)l.LocalEndpoint).Port;
-            l.Stop();
-            return p;
+            try
+            {
+                TcpListener test = new TcpListener(IPAddress.Loopback, preferredPort);
+                test.Start();
+                test.Stop();
+                return preferredPort;
+            }
+            catch
+            {
+                TcpListener l = new TcpListener(IPAddress.Loopback, 0);
+                l.Start();
+                int p = ((IPEndPoint)l.LocalEndpoint).Port;
+                l.Stop();
+                return p;
+            }
         }
 
         private static void Cleanup()

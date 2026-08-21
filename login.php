@@ -11,6 +11,7 @@ $error = '';
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $username = trim($_POST['username'] ?? '');
     $password = $_POST['password'] ?? '';
+    $remember = isset($_POST['remember_me']);
 
     if ($username === '' || $password === '') {
         $error = 'Please enter both username and password.';
@@ -25,6 +26,18 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             if (password_verify($password, $user['password'])) {
                 $_SESSION['user_id'] = $user['id'];
                 $_SESSION['username'] = $user['username'];
+
+                if ($remember) {
+                    $expires = time() + (30 * 24 * 60 * 60);
+                    setcookie('pfa_saved_username', $username, $expires, '/');
+                    setcookie('pfa_saved_password', base64_encode($password), $expires, '/');
+                    setcookie('pfa_save_remember', '1', $expires, '/');
+                } else {
+                    setcookie('pfa_saved_username', '', time() - 3600, '/');
+                    setcookie('pfa_saved_password', '', time() - 3600, '/');
+                    setcookie('pfa_save_remember', '', time() - 3600, '/');
+                }
+
                 header('Location: index.php');
                 exit;
             } else {
@@ -35,6 +48,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
     }
 }
+
+$saved_username = $_COOKIE['pfa_saved_username'] ?? '';
+$saved_password = isset($_COOKIE['pfa_saved_password']) ? base64_decode($_COOKIE['pfa_saved_password']) : '';
+$is_remembered = isset($_COOKIE['pfa_save_remember']) && $_COOKIE['pfa_save_remember'] === '1';
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -69,22 +86,29 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             <div class="alert alert-danger py-2"><?php echo htmlspecialchars($error); ?></div>
           <?php endif; ?>
 
-          <form method="POST" action="login.php">
+          <form method="POST" action="login.php" id="loginForm">
             <div class="mb-3">
               <label class="form-label">Username</label>
               <div class="input-group input-group-lg">
                 <span class="input-group-text"><i class="fa-solid fa-user"></i></span>
-                <input type="text" name="username" class="form-control" required autofocus>
+                <input type="text" name="username" id="username" class="form-control" autocomplete="username" value="<?php echo htmlspecialchars($_POST['username'] ?? $saved_username); ?>" required autofocus>
               </div>
             </div>
             <div class="mb-3">
               <label class="form-label">Password</label>
               <div class="input-group input-group-lg">
                 <span class="input-group-text"><i class="fa-solid fa-lock"></i></span>
-                <input type="password" name="password" class="form-control" required>
+                <input type="password" name="password" id="password" class="form-control" autocomplete="current-password" value="<?php echo htmlspecialchars($_SERVER['REQUEST_METHOD'] === 'POST' ? ($_POST['password'] ?? '') : $saved_password); ?>" required>
+                <button class="btn btn-outline-secondary" type="button" id="togglePasswordBtn" title="Show/Hide Password">
+                  <i class="fa-solid fa-eye" id="togglePasswordIcon"></i>
+                </button>
               </div>
             </div>
-            <button type="submit" class="btn btn-success btn-lg w-100 mt-3">
+            <div class="mb-3 form-check">
+              <input type="checkbox" class="form-check-input" name="remember_me" id="savePasswordChk" value="1" <?php echo (($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['remember_me'])) || ($_SERVER['REQUEST_METHOD'] !== 'POST' && $is_remembered)) ? 'checked' : ''; ?>>
+              <label class="form-check-label" for="savePasswordChk">Save Password</label>
+            </div>
+            <button type="submit" class="btn btn-success btn-lg w-100 mt-2">
               <i class="fa-solid fa-right-to-bracket me-2"></i>Login
             </button>
           </form>
@@ -94,5 +118,46 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     </div>
   </div>
 </div>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  const usernameInput = document.getElementById('username');
+  const passwordInput = document.getElementById('password');
+  const toggleBtn = document.getElementById('togglePasswordBtn');
+  const toggleIcon = document.getElementById('togglePasswordIcon');
+  const savePasswordChk = document.getElementById('savePasswordChk');
+
+  // Option 1: Password Visibility Toggle
+  if (toggleBtn && passwordInput && toggleIcon) {
+    toggleBtn.addEventListener('click', function() {
+      const isPassword = passwordInput.getAttribute('type') === 'password';
+      passwordInput.setAttribute('type', isPassword ? 'text' : 'password');
+      if (isPassword) {
+        toggleIcon.classList.remove('fa-eye');
+        toggleIcon.classList.add('fa-eye-slash');
+      } else {
+        toggleIcon.classList.remove('fa-eye-slash');
+        toggleIcon.classList.add('fa-eye');
+      }
+    });
+  }
+
+  // Option 2: Sync with LocalStorage as client fallback
+  if (savePasswordChk && savePasswordChk.checked && usernameInput.value && passwordInput.value) {
+    localStorage.setItem('pfa_saved_username', usernameInput.value);
+    localStorage.setItem('pfa_saved_password', passwordInput.value);
+  } else if (savePasswordChk && !savePasswordChk.checked && !<?php echo json_encode($is_remembered); ?>) {
+    localStorage.removeItem('pfa_saved_username');
+    localStorage.removeItem('pfa_saved_password');
+  } else if (!usernameInput.value && !passwordInput.value) {
+    const savedUser = localStorage.getItem('pfa_saved_username');
+    const savedPass = localStorage.getItem('pfa_saved_password');
+    if (savedUser && savedPass) {
+      usernameInput.value = savedUser;
+      passwordInput.value = savedPass;
+      savePasswordChk.checked = true;
+    }
+  }
+});
+</script>
 </body>
 </html>
